@@ -1,4 +1,4 @@
-# Savanna Feast Outside Catering Website — Version 2
+# Outside Catering Website
 
 A responsive PHP 8 and MySQL outside-catering management system for XAMPP or a standard PHP hosting account.
 
