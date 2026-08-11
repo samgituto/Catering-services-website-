@@ -102,7 +102,7 @@ The reusable admin CRUD module supports create, read, update and delete operatio
 - Staff
 - Inventory items
 
-## Fresh XAMPP Installation
+## XAMPP Installation
 
 1. Extract `outside_catering_website` into:
 
@@ -118,7 +118,7 @@ The reusable admin CRUD module supports create, read, update and delete operatio
 
    `outside_catering_website/database/database.sql`
 
-   The fresh-install SQL drops and recreates the project tables, then loads sample website, staff and inventory data.
+   The install creates the project tables, then loads sample website, staff and inventory data.
 
 5. Confirm database credentials in:
 
@@ -150,13 +150,6 @@ The reusable admin CRUD module supports create, read, update and delete operatio
 
 9. Delete `setup_admin.php` immediately after creating the administrator.
 
-## Upgrading the Earlier Version
-
-Back up the database first, then import:
-
-`database/upgrade_v2.sql`
-
-A fresh import of `database/database.sql` is simpler during development, but it deletes existing project data.
 
 ## Application Configuration
 
