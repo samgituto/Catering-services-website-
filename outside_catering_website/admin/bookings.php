@@ -1,0 +1,7 @@
+<?php
+require_once '../config/database.php';require_once '../includes/functions.php';require_admin();
+$bookings=$pdo->query('SELECT b.*, c.full_name customer_name FROM bookings b JOIN customers c ON c.id=b.customer_id ORDER BY b.event_date DESC')->fetchAll();
+$adminPageTitle='Bookings';require '_header.php';
+?>
+<div class="admin-page-heading"><div><h1>Bookings</h1><p>Manage confirmed events, charges, payments and event status.</p></div></div><div class="table-card"><div class="table-responsive"><table><thead><tr><th>Reference</th><th>Customer</th><th>Event</th><th>Date</th><th>Guests</th><th>Total</th><th>Balance</th><th>Status</th></tr></thead><tbody><?php if(!$bookings): ?><tr><td colspan="8">No bookings. Open an approved quote and create one.</td></tr><?php endif; ?><?php foreach($bookings as $booking): ?><tr><td><a href="booking_view.php?id=<?= (int)$booking['id'] ?>"><?= e($booking['booking_reference']) ?></a></td><td><?= e($booking['customer_name']) ?></td><td><?= e($booking['event_type']) ?></td><td><?= e(date('d M Y',strtotime($booking['event_date']))) ?></td><td><?= (int)$booking['guest_count'] ?></td><td><?= money($booking['total_amount']) ?></td><td><?= money(booking_balance($booking)) ?></td><td><span class="status status-<?= strtolower(str_replace(' ','-',$booking['status'])) ?>"><?= e($booking['status']) ?></span></td></tr><?php endforeach; ?></tbody></table></div></div>
+<?php require '_footer.php'; ?>
